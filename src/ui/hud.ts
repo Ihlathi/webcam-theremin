@@ -8,6 +8,8 @@ const MINT = '#73fbd3';
 const CORAL = '#ffb38a';
 const INK = '#080b0c';
 const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+const NARROW_BOTTOM_SAFE = 116;
+const DESKTOP_BOTTOM_SAFE = 76;
 
 interface Rect {
   x: number;
@@ -115,8 +117,12 @@ export class Hud {
     }
 
     if (view.frame.hands.length === 0) {
-      this.drawEmptyHint();
+      this.drawHandHint('Raise both hands');
       return;
+    }
+    if (view.frame.hands.length === 1) {
+      const present = view.frame.hands[0]?.side;
+      this.drawHandHint(present === 'left' ? 'Show your right hand' : 'Show your left hand');
     }
 
     if (view.settings.showSkeleton) {
@@ -168,22 +174,22 @@ export class Hud {
     ctx.restore();
   }
 
-  private drawEmptyHint(): void {
+  private drawHandHint(text: string): void {
     const ctx = this.context;
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(8, 11, 12, 0.52)';
-    const width = 184;
+    ctx.font = `500 14px ${FONT}`;
+    const width = Math.max(184, ctx.measureText(text).width + 48);
     const height = 44;
     const x = this.width / 2 - width / 2;
     const y = this.height * 0.68 - height / 2;
+    ctx.fillStyle = 'rgba(8, 11, 12, 0.52)';
     ctx.beginPath();
     ctx.roundRect(x, y, width, height, 22);
     ctx.fill();
     ctx.fillStyle = PAPER;
-    ctx.font = `500 14px ${FONT}`;
-    ctx.fillText('Raise both hands', this.width / 2, this.height * 0.68);
+    ctx.fillText(text, this.width / 2, this.height * 0.68);
     ctx.restore();
   }
 
@@ -313,9 +319,10 @@ export class Hud {
     center: { x: number; y: number },
     margin: number,
   ): { x: number; y: number } {
+    const bottomSafe = this.width < 700 ? NARROW_BOTTOM_SAFE : DESKTOP_BOTTOM_SAFE;
     return {
       x: clamp(center.x, margin, this.width - margin),
-      y: clamp(center.y, margin, this.height - margin),
+      y: clamp(center.y, margin, Math.max(margin, this.height - margin - bottomSafe)),
     };
   }
 

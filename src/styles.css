@@ -623,13 +623,6 @@ button {
   line-height: 1.55;
 }
 
-.error-requirement {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 10.5px;
-  line-height: 1.5;
-}
-
 .error-actions {
   display: flex;
   flex-wrap: wrap;
@@ -651,6 +644,27 @@ button {
   border-radius: 16px;
   background: var(--glass);
   backdrop-filter: blur(20px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+[data-phase="idle"] .statusbar,
+[data-phase="loading"] .statusbar,
+[data-phase="error"] .statusbar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+[data-phase="live"] .statusbar,
+[data-phase="demo"] .statusbar {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s;
 }
 
 .status-hands {
@@ -968,16 +982,17 @@ button {
 
 input[type="range"] {
   width: 100%;
-  height: 4px;
+  height: 24px;
   border-radius: 999px;
   outline: none;
   background: linear-gradient(
-    to right,
-    var(--mint) 0%,
-    var(--mint) var(--fill, 0%),
-    rgba(244, 241, 234, 0.12) var(--fill, 0%),
-    rgba(244, 241, 234, 0.12) 100%
-  );
+      to right,
+      var(--mint) 0%,
+      var(--mint) var(--fill, 0%),
+      rgba(244, 241, 234, 0.12) var(--fill, 0%),
+      rgba(244, 241, 234, 0.12) 100%
+    )
+    center / 100% 4px no-repeat;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -1006,6 +1021,11 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: var(--paper);
   box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.55);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 6px;
 }
 
 input[type="range"]:disabled {

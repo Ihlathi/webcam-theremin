@@ -42,6 +42,7 @@ function cameraError(error: unknown): TrackerError {
   switch (name) {
     case 'NotAllowedError':
     case 'SecurityError':
+    case 'AbortError':
       return new TrackerError(
         'permission',
         'Camera access was blocked. Allow the camera in your browser, then try again.',

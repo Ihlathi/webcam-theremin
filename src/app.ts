@@ -397,6 +397,7 @@ export class ThereminApp {
   private setLoading(loading: boolean): void {
     this.startButton.disabled = loading;
     this.demoButton.disabled = loading;
+    this.startButton.setAttribute('aria-busy', String(loading));
     this.startButton.classList.toggle('is-loading', loading);
     this.startButton.textContent = loading
       ? 'Loading camera and hand tracking...'
@@ -457,7 +458,11 @@ export class ThereminApp {
     }
     const key = action === 'calibrate-near' ? 'nearSpan' : 'farSpan';
     const field = fieldForKey(key);
-    const span = Math.round(hand.pose.span * 1000) / 1000;
+    const measured = Math.round(hand.pose.span * 1000) / 1000;
+    const span =
+      action === 'calibrate-near'
+        ? Math.max(measured, this.settings.farSpan + 0.02)
+        : Math.min(measured, this.settings.nearSpan - 0.02);
     if (field.kind !== 'number' || !field.apply(this.settings, span)) {
       return;
     }
