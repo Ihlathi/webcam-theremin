@@ -47,10 +47,6 @@ export function scaleDefinition(id: ScaleId): ScaleDefinition {
   return match;
 }
 
-export function scaleLabel(id: ScaleId): string {
-  return scaleDefinition(id).label;
-}
-
 export function noteNameForPitchClass(root: number): string {
   const normalized = ((Math.round(root) % 12) + 12) % 12;
   return NOTE_NAMES[normalized] ?? 'C';

@@ -149,6 +149,7 @@ describe('pitch mapping', () => {
     );
 
     expect(nearestScaleMidi(targetMidi, 'minorPentatonic', 9)).toBe(60);
+    expect(nearestScaleMidi(71, 'minorPentatonic', 9)).toBe(72);
     expect(snapped.pitchHz).toBeCloseTo(midiToHz(60), 4);
     expect(snapped.noteLabel).toBe('C4');
     expect(snapped.centsOffset).toBe(0);
