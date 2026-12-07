@@ -1,5 +1,9 @@
 # Webcam Theremin
 
+[![CI](https://github.com/Ihlathi/webcam-theremin/actions/workflows/ci.yml/badge.svg)](https://github.com/Ihlathi/webcam-theremin/actions/workflows/ci.yml)
+
+[Open the live app](https://ihlathi.github.io/webcam-theremin/).
+
 ## What it is
 
 A browser theremin played with your hands. The webcam sees two hands through MediaPipe, a Web Audio synth turns their position into sound, and a canvas HUD draws the instrument over a mirrored video feed. No install or account, and no backend.
@@ -74,3 +78,7 @@ Settings live under the local storage key `webcam-theremin:settings:v1` as `{ ve
 ## Source
 
 [github.com/Ihlathi/webcam-theremin](https://github.com/Ihlathi/webcam-theremin)
+
+## License
+
+MIT. See `LICENSE`.
