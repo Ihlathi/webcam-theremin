@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b0c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080b0c'/%3E%3Cpath d='M6 19c3-10 5-10 8 0s5 10 8 0 3-6 4-3' fill='none' stroke='%2373fbd3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="A webcam theremin. Move your hands to shape volume, tone and pitch in the browser."
+    />
+    <title>Webcam Theremin</title>
+  </head>
+  <body>
+    <div id="app" data-phase="idle">
+      <main id="stage" aria-label="Theremin performance stage">
+        <video id="camera" playsinline autoplay muted aria-hidden="true"></video>
+        <div class="stage-atmosphere" aria-hidden="true">
+          <span class="orb orb-mint"></span>
+          <span class="orb orb-coral"></span>
+        </div>
+        <div class="stage-shade" aria-hidden="true"></div>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+
+        <header id="topbar">
+          <div class="brand" aria-label="Webcam Theremin">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 14c2-7 4-7 6 0s4 7 6 0 3-4 4-2" />
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <span class="brand-name">Webcam Theremin</span>
+              <span class="brand-short">Theremin</span>
+            </span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Pitch mode">
+            <button id="mode-continuous" type="button" aria-pressed="true" class="is-active">
+              Continuous
+            </button>
+            <button id="mode-scale" type="button" aria-pressed="false">Scale</button>
+          </div>
+
+          <div class="top-actions">
+            <button
+              id="mute-button"
+              class="icon-button"
+              type="button"
+              aria-pressed="false"
+              aria-label="Mute sound"
+              title="Mute sound"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9h3.5L12 5.5v13L7.5 15H4z" />
+                <path d="M15.5 9.2a4 4 0 0 1 0 5.6" />
+                <path d="M18 6.8a7.5 7.5 0 0 1 0 10.4" />
+                <path class="mute-slash" d="M4 4l16 16" />
+              </svg>
+            </button>
+            <button
+              id="settings-button"
+              class="icon-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="settings-panel"
+              aria-label="Open settings"
+              title="Settings"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section id="intro" aria-labelledby="intro-title">
+          <div class="intro-inner">
+            <div class="intro-copy">
+              <p class="eyebrow"><span class="eyebrow-dot"></span>Instrument 01 / browser</p>
+              <h1 id="intro-title">Move your hands.<span>Shape the air.</span></h1>
+              <p class="intro-lede">
+                Your webcam becomes a theremin. One hand shapes volume and tone, the other
+                finds the note. Nothing to install, nothing to upload.
+              </p>
+              <div class="intro-actions">
+                <button id="start-button" class="button button-primary" type="button">
+                  Enable camera and sound
+                </button>
+                <button id="demo-button" class="button button-secondary" type="button">
+                  Try without a camera
+                </button>
+              </div>
+              <p id="start-hint" class="hint">
+                Camera access needs HTTPS or localhost. Frames stay in your browser.
+              </p>
+              <p class="privacy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="2" />
+                  <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" />
+                </svg>
+                Camera frames stay on this device. The hand model ships with the app.
+              </p>
+            </div>
+
+            <div class="mapping" aria-label="Hand mapping">
+              <article class="mapping-card mapping-mint">
+                <div class="card-eyebrow">
+                  <span class="card-hand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                      <path d="M8 20V9.5a1.5 1.5 0 0 1 3 0V13M11 12V6.5a1.5 1.5 0 0 1 3 0V13M14 12V8.5a1.5 1.5 0 0 1 3 0V14" />
+                      <path d="M17 12.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-3.5a5 5 0 0 1-4-2L5 15.5a1.5 1.5 0 0 1 2.4-1.8L11 17" />
+                    </svg>
+                  </span>
+                  Left hand
+                </div>
+                <h2>Expression</h2>
+                <p class="card-sub">Volume, tone, vibrato</p>
+                <ul>
+                  <li>Height opens volume</li>
+                  <li>Tilt brightens the filter</li>
+                  <li>Pinch adds vibrato</li>
+                </ul>
+              </article>
+
+              <article class="mapping-card mapping-coral">
+                <div class="card-eyebrow">
+                  <span class="card-hand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                      <path d="M8 20V9.5a1.5 1.5 0 0 1 3 0V13M11 12V6.5a1.5 1.5 0 0 1 3 0V13M14 12V8.5a1.5 1.5 0 0 1 3 0V14" />
+                      <path d="M17 12.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-3.5a5 5 0 0 1-4-2L5 15.5a1.5 1.5 0 0 1 2.4-1.8L11 17" />
+                    </svg>
+                  </span>
+                  Right hand
+                </div>
+                <h2>Pitch</h2>
+                <p class="card-sub">Distance, micro reach</p>
+                <ul>
+                  <li>Hand span sets the note</li>
+                  <li>Reach bends the pitch</li>
+                  <li>Both hands make sound</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="error-card" class="error-card" role="alert" aria-labelledby="error-title" hidden>
+          <p class="eyebrow"><span class="eyebrow-dot is-coral"></span>Startup interrupted</p>
+          <h2 id="error-title">We could not start the instrument.</h2>
+          <p id="error-message" class="error-copy"></p>
+          <p class="error-requirement">Camera access needs HTTPS or localhost.</p>
+          <div class="error-actions">
+            <button id="retry-button" class="button button-primary" type="button">Try again</button>
+            <button id="error-demo-button" class="button button-secondary" type="button">Use demo</button>
+          </div>
+        </section>
+
+        <footer class="statusbar" aria-label="Performance status">
+          <div class="status-hands">
+            <span id="left-status" class="hand-chip" data-present="false">Left hand · waiting</span>
+            <span id="right-status" class="hand-chip" data-present="false">Right hand · waiting</span>
+          </div>
+          <div class="status-meta">
+            <span id="mode-status" class="status-mode">Continuous · free pitch</span>
+            <span id="source-status" class="source-status" data-state="idle">Ready</span>
+          </div>
+          <button id="use-camera-button" class="button button-mini" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <rect x="3" y="7" width="12" height="10" rx="2" />
+              <path d="M15 10.5l6-3v9l-6-3" />
+            </svg>
+            Use camera
+          </button>
+        </footer>
+      </main>
+
+      <div id="settings-scrim" class="settings-scrim" aria-hidden="true"></div>
+
+      <aside
+        id="settings-panel"
+        class="settings-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="settings-title"
+      >
+        <header class="settings-top">
+          <div>
+            <p class="eyebrow">Instrument controls</p>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button id="settings-close" class="icon-button" type="button" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+        <div id="settings-body" class="settings-body"></div>
+        <footer class="settings-footer">
+          <button id="settings-reset" class="reset-button" type="button" data-action="reset">
+            Reset to defaults
+          </button>
+          <p class="settings-save">Changes save in this browser.</p>
+        </footer>
+      </aside>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

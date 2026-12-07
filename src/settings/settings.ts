@@ -499,7 +499,8 @@ const REGISTRY = {
   }),
 } satisfies Record<keyof Settings, SettingField>;
 
-// The satisfies clause above proves every key is present with a matching kind.
+// The satisfies clause above proves every key is present with a matching kind,
+// so this cast only converts the generic record back into Settings.
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze(
   Object.fromEntries(
     Object.values(REGISTRY).map((field) => [field.key, field.default]),
