@@ -43,6 +43,7 @@ export class ThereminAudio {
   private readonly vibratoLfo: OscillatorNode;
   private readonly vibratoDepth: GainNode;
   private readonly master: GainNode;
+  private readonly limiter: DynamicsCompressorNode;
   private smoothingSeconds: number;
   private pitchSeconds: number;
   private muted = false;
@@ -59,7 +60,14 @@ export class ThereminAudio {
 
     this.master = this.context.createGain();
     this.master.gain.value = MASTER_HEADROOM;
-    this.master.connect(this.context.destination);
+    this.limiter = this.context.createDynamicsCompressor();
+    this.limiter.threshold.value = -10;
+    this.limiter.knee.value = 8;
+    this.limiter.ratio.value = 12;
+    this.limiter.attack.value = 0.003;
+    this.limiter.release.value = 0.25;
+    this.master.connect(this.limiter);
+    this.limiter.connect(this.context.destination);
 
     this.amp = this.context.createGain();
     this.amp.gain.value = 0;
@@ -219,6 +227,7 @@ export class ThereminAudio {
       }
     }
     this.master.disconnect();
+    this.limiter.disconnect();
     this.context.close().catch(() => undefined);
   }
 
