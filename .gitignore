@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+public/mediapipe/
+public/models/
+.DS_Store
+*.local
